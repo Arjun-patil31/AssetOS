@@ -17,25 +17,25 @@
 
         .asset-item-card {
             background: #ffffff;
-            border: 1px solid #e7e5d8;
-            border-radius: 14px;
+            border: 1px solid #e2e8e4;
+            border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             transition: all 0.2s ease;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
         }
 
         .asset-item-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-            border-color: #d1cfc0;
+            box-shadow: 0 8px 20px rgba(16, 24, 40, 0.07);
+            border-color: #86efac;
         }
 
         .asset-card-img-wrap {
             height: 140px;
-            background: #f8fafc;
-            border-bottom: 1px solid #f1f0e8;
+            background: #f8faf9;
+            border-bottom: 1px solid #eef2ef;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -78,11 +78,11 @@
             grid-template-columns: 1fr 1fr;
             gap: 0.4rem 0.6rem;
             font-size: 0.75rem;
-            background: #fafaf9;
+            background: #f8faf9;
             padding: 0.65rem 0.75rem;
             border-radius: 8px;
             margin-bottom: 0.75rem;
-            border: 1px solid #f0eee2;
+            border: 1px solid #e2e8e4;
         }
 
         .meta-cell {
@@ -91,14 +91,14 @@
         }
 
         .meta-k {
-            color: #78716c;
+            color: #6b7280;
             font-size: 0.68rem;
             text-transform: uppercase;
         }
 
         .meta-v {
             font-weight: 600;
-            color: #292524;
+            color: #1f2937;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -118,7 +118,7 @@
             justify-content: space-between;
             gap: 0.4rem;
             padding-top: 0.65rem;
-            border-top: 1px solid #f0eee2;
+            border-top: 1px solid #eef2ef;
             margin-top: auto;
         }
 
@@ -128,18 +128,18 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: 7px;
             border: none;
             cursor: pointer;
             transition: all 0.15s ease;
             font-size: 0.85rem;
         }
 
-        .card-action-btn.btn-history { background: #3b82f6; color: #fff; }
-        .card-action-btn.btn-history:hover { background: #2563eb; }
+        .card-action-btn.btn-history { background: #15803d; color: #fff; }
+        .card-action-btn.btn-history:hover { background: #166534; }
 
-        .card-action-btn.btn-transfer { background: #06b6d4; color: #fff; }
-        .card-action-btn.btn-transfer:hover { background: #0891b2; }
+        .card-action-btn.btn-transfer { background: #0d9488; color: #fff; }
+        .card-action-btn.btn-transfer:hover { background: #0f766e; }
 
         .card-action-btn.btn-edit { background: #f59e0b; color: #fff; }
         .card-action-btn.btn-edit:hover { background: #d97706; }
@@ -150,10 +150,10 @@
         /* Crisp Bordered Table Styles */
         .bordered-table-wrap {
             background: #fff;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
+            border: 1px solid #d5e2da;
+            border-radius: 10px;
             overflow-x: auto;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
             margin-top: 1rem;
         }
 
@@ -165,33 +165,33 @@
         }
 
         .bordered-table th {
-            background: #171614;
-            color: #f3f4f6;
+            background: #f1f6f3;
+            color: #1f2937;
             font-weight: 700;
-            padding: 0.75rem 0.85rem;
-            border: 1px solid #36322d;
+            padding: 0.78rem 0.85rem;
+            border: 1px solid #d5e2da;
             white-space: nowrap;
         }
 
         .bordered-table td {
             padding: 0.75rem 0.85rem;
-            border: 1px solid #e5e7eb;
-            color: #374151;
+            border: 1px solid #e5ebe7;
+            color: #1f2937;
             vertical-align: middle;
         }
 
         .bordered-table tbody tr:nth-child(even) {
-            background-color: #fafaf9;
+            background-color: #f8faf9;
         }
 
         .bordered-table tbody tr:hover {
-            background-color: #fefce8;
+            background-color: #f0fdf4;
         }
 
         /* View mode toggle switch */
         .view-toggle-group {
             display: inline-flex;
-            border: 1px solid #d1d5db;
+            border: 1px solid #d5ded8;
             border-radius: 8px;
             overflow: hidden;
             background: #fff;
@@ -208,10 +208,11 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
+            transition: all 0.15s ease;
         }
 
         .view-toggle-btn.active {
-            background: #171614;
+            background: #15803d;
             color: #fff;
         }
     </style>
@@ -346,9 +347,45 @@
                     <input type="text" id="topSearchInput" placeholder="Quick search assets, employee...">
                 </div>
                 <div class="user-profile-menu">
-                    <button class="user-avatar-btn" onclick="location.href='/logout'" title="Sign Out">
-                        <span th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
+                    <button class="user-avatar-btn" id="userMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleUserMenu(event, this)">
+                        <span class="user-avatar-circle-sm" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
+                        <span class="user-trigger-name" th:text="${currentUser != null ? currentUser.username : 'Admin'}">Admin</span>
+                        <svg class="user-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
+                    <div id="userDropdown" class="user-dropdown-menu">
+                        <div class="user-dropdown-header">
+                            <div class="user-dropdown-avatar" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</div>
+                            <div class="user-dropdown-meta">
+                                <div class="user-dropdown-name" th:text="${currentUser != null ? currentUser.fullName : 'System Administrator (Admin)'}">System Administrator</div>
+                                <div class="user-dropdown-role" th:text="${currentUser != null && currentUser.email != null ? currentUser.email : 'admin@assetos.local'}">admin@assetos.local</div>
+                                <span class="user-role-pill">
+                                    <span class="user-role-dot"></span>
+                                    <span th:text="${currentUser != null ? currentUser.role : 'Administrator'}">Administrator</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="user-dropdown-body">
+                            <a href="/settings" class="user-dropdown-item">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                </span>
+                                <span>System Settings</span>
+                            </a>
+                            <a href="/reports" class="user-dropdown-item">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                </span>
+                                <span>Reports &amp; Audit</span>
+                            </a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="/logout" class="user-dropdown-item logout">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                </span>
+                                <span>Sign Out</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
@@ -357,7 +394,7 @@
             <!-- Top Action Toolbar matching Image 5 -->
             <div class="filters-toolbar" style="margin-bottom: 1rem;">
                 <div class="toolbar-left">
-                    <button class="btn-primary" type="button" onclick="openAddAssetModal()" style="background:#171614; color:#fff; border:1px solid #36322d;">
+                    <button class="btn-primary" type="button" onclick="openAddAssetModal()">
                         <span>+</span> New
                     </button>
                     <button class="btn-secondary" type="button" onclick="openExcelImportModal('assets')">
@@ -562,7 +599,7 @@
                 <div class="table-responsive">
                     <table class="custom-table" style="border: 1px solid #e5e7eb;">
                         <thead>
-                            <tr style="background:#171614; color:#fff;">
+                            <tr style="background:#f1f6f3; color:#1f2937;">
                                 <th>DATE</th>
                                 <th>ACTIVITY</th>
                                 <th>DETAILS / REMARK</th>

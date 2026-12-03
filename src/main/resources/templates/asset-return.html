@@ -7,12 +7,12 @@
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
     <link rel="stylesheet" th:href="@{/css/pages.css}">
     <style>
-        /* Card Container & Styling matching Image 2 */
+        /* Card Container & Styling (White & Green Theme) */
         .return-page-card {
             background: #ffffff;
-            border: 1px solid #ebe7cf;
+            border: 1px solid #e2e8e4;
             border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
             margin-top: 1.25rem;
             overflow: hidden;
         }
@@ -23,7 +23,7 @@
             justify-content: space-between;
             padding: 1rem 1.25rem;
             background: #ffffff;
-            border-bottom: 1px solid #f1efe2;
+            border-bottom: 1px solid #eef2ef;
             gap: 1rem;
             flex-wrap: wrap;
         }
@@ -42,9 +42,9 @@
         }
 
         .btn-new-return {
-            background: #23221e;
+            background: #15803d;
             color: #ffffff;
-            border: none;
+            border: 1px solid #15803d;
             padding: 0.52rem 1.15rem;
             border-radius: 8px;
             font-size: 0.84rem;
@@ -53,35 +53,44 @@
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1px 2px rgba(21, 128, 61, 0.22);
             transition: all 0.15s ease;
         }
         .btn-new-return:hover {
-            background: #383630;
+            background: #166534;
+            border-color: #166534;
             transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(21, 128, 61, 0.22);
         }
 
         .return-search-box {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: #fbf9ea;
-            border: 1.5px solid #ebe7cf;
-            border-radius: 8px;
+            background: #f8faf9;
+            border: 1px solid #d5e0d9;
+            border-radius: 9px;
             padding: 0.45rem 0.85rem;
             width: 260px;
-            transition: border-color 0.15s;
+            transition: all 0.15s ease;
+        }
+        .return-search-box svg {
+            stroke: #6b7280;
         }
         .return-search-box:focus-within {
-            border-color: #f59e0b;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+            background: #ffffff;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+        }
+        .return-search-box:focus-within svg {
+            stroke: #15803d;
         }
         .return-search-box input {
             border: none;
             outline: none;
             background: transparent;
             font-size: 0.84rem;
-            color: #1f2937;
+            color: #111827;
             width: 100%;
         }
 
@@ -90,21 +99,23 @@
             align-items: center;
             gap: 0.45rem;
             background: #ffffff;
-            border: 1.5px solid #ebe7cf;
+            border: 1px solid #d5ded8;
             border-radius: 8px;
             padding: 0.46rem 0.9rem;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #374151;
+            color: #1f2937;
             cursor: pointer;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
             transition: all 0.15s ease;
         }
         .btn-export-pill:hover {
-            background: #fbf9ea;
-            border-color: #d6d0ae;
+            background: #f2f8f4;
+            border-color: #86efac;
+            color: #15803d;
         }
 
-        /* Black Table Header matching Image 2 */
+        /* Clean Light Table Header (White & Green Theme) */
         .black-return-table {
             width: 100%;
             border-collapse: collapse;
@@ -112,22 +123,23 @@
             text-align: left;
         }
         .black-return-table th {
-            background: #23221e;
-            color: #ffffff;
-            font-weight: 600;
+            background: #f1f6f3;
+            color: #1f2937;
+            font-weight: 700;
             font-size: 0.76rem;
             letter-spacing: 0.04em;
             padding: 0.85rem 1.1rem;
-            border: none;
+            border-top: 1px solid #e2e8e4;
+            border-bottom: 1.5px solid #d5e2da;
         }
         .black-return-table td {
             padding: 0.95rem 1.1rem;
-            border-bottom: 1px solid #f1efe2;
+            border-bottom: 1px solid #eef2ef;
             color: #1f2937;
             vertical-align: middle;
         }
         .black-return-table tbody tr:hover {
-            background: #faf8ed;
+            background: #f4f9f6;
         }
 
         /* Action Buttons */
@@ -136,7 +148,7 @@
             color: #ffffff;
             border: none;
             padding: 0.38rem 0.65rem;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
@@ -156,7 +168,7 @@
             color: #ffffff;
             border: none;
             padding: 0.38rem 0.65rem;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
@@ -171,11 +183,11 @@
             transform: translateY(-1px);
         }
 
-        /* Modal Dialog matching Image 3 */
+        /* Modal Dialog */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(17, 24, 39, 0.65);
+            background: rgba(17, 24, 39, 0.6);
             backdrop-filter: blur(2px);
             display: none;
             align-items: center;
@@ -191,7 +203,7 @@
             border-radius: 12px;
             width: 100%;
             max-width: 680px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
             overflow: hidden;
             animation: modalFadeIn 0.2s ease-out;
         }
@@ -201,7 +213,7 @@
         }
 
         .modal-dark-header {
-            background: #23221e;
+            background: #15803d;
             color: #ffffff;
             padding: 1rem 1.35rem;
             display: flex;
@@ -217,7 +229,7 @@
         .modal-close-btn-x {
             background: transparent;
             border: none;
-            color: #d1d5db;
+            color: #dcfce7;
             font-size: 1.25rem;
             cursor: pointer;
             line-height: 1;
@@ -226,7 +238,7 @@
         }
         .modal-close-btn-x:hover {
             color: #ffffff;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.15);
         }
 
         .modal-form-content {
@@ -239,27 +251,28 @@
 
         .cream-form-input, .cream-form-select, .cream-form-textarea {
             width: 100%;
-            background: #fbf9ea;
-            border: 1.5px solid #ebe7cf;
+            background: #f8faf9;
+            border: 1px solid #d5e0d9;
             border-radius: 8px;
             padding: 0.55rem 0.8rem;
             font-size: 0.85rem;
             color: #1f2937;
             font-family: inherit;
             outline: none;
-            transition: border-color 0.15s;
+            transition: all 0.15s ease;
             box-sizing: border-box;
         }
         .cream-form-input:focus, .cream-form-select:focus, .cream-form-textarea:focus {
-            border-color: #f59e0b;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+            background: #ffffff;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
         }
 
         .form-label-styled {
             display: block;
             font-size: 0.78rem;
             font-weight: 600;
-            color: #4b5563;
+            color: #374151;
             margin-bottom: 0.35rem;
         }
 
@@ -279,7 +292,7 @@
             }
         }
 
-        /* Asset Cards Grid in Modal (Image 3) */
+        /* Asset Cards Grid in Modal */
         .asset-card-select-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
@@ -287,13 +300,13 @@
             max-height: 180px;
             overflow-y: auto;
             padding: 0.5rem;
-            background: #faf8ed;
-            border: 1px solid #ebe7cf;
+            background: #f8faf9;
+            border: 1px solid #d5e0d9;
             border-radius: 8px;
         }
         .asset-select-card {
             background: #ffffff;
-            border: 1.5px solid #e5e7eb;
+            border: 1.5px solid #e2e8e4;
             border-radius: 8px;
             padding: 0.5rem;
             cursor: pointer;
@@ -303,18 +316,18 @@
             gap: 0.35rem;
         }
         .asset-select-card:hover {
-            border-color: #f59e0b;
+            border-color: #16a34a;
             transform: translateY(-1px);
             box-shadow: 0 2px 5px rgba(0,0,0,0.06);
         }
         .asset-select-card.selected {
-            border-color: #f59e0b;
-            background: #fefce8;
-            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+            border-color: #15803d;
+            background: #f0fdf4;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.25);
         }
         .asset-card-img-placeholder {
             height: 60px;
-            background: #f3f4f6;
+            background: #f3f6f4;
             border-radius: 6px;
             display: flex;
             align-items: center;
@@ -348,7 +361,7 @@
         }
         .asset-card-cond-badge {
             background: #ecfdf5;
-            color: #059669;
+            color: #15803d;
             font-weight: 600;
             padding: 1px 5px;
             border-radius: 4px;
@@ -356,8 +369,8 @@
 
         .modal-footer-styled {
             padding: 0.85rem 1.35rem;
-            background: #ffffff;
-            border-top: 1px solid #f1efe2;
+            background: #f8faf9;
+            border-top: 1px solid #eef2ef;
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -365,8 +378,8 @@
         }
         .btn-modal-cancel {
             background: #ffffff;
-            border: 1.5px solid #ebe7cf;
-            color: #4b5563;
+            border: 1px solid #d5ded8;
+            color: #374151;
             font-size: 0.84rem;
             font-weight: 600;
             padding: 0.52rem 1.15rem;
@@ -375,12 +388,13 @@
             transition: all 0.15s ease;
         }
         .btn-modal-cancel:hover {
-            background: #fbf9ea;
+            background: #f2f8f4;
+            border-color: #86efac;
         }
         .btn-modal-save {
-            background: #23221e;
+            background: #15803d;
             color: #ffffff;
-            border: none;
+            border: 1px solid #15803d;
             font-size: 0.84rem;
             font-weight: 600;
             padding: 0.52rem 1.25rem;
@@ -391,6 +405,9 @@
             gap: 0.4rem;
             transition: all 0.15s ease;
         }
+        .btn-modal-save:hover {
+            background: #166534;
+        }
         .pagination-cluster {
             display: flex;
             align-items: center;
@@ -399,7 +416,7 @@
         .btn-page-nav {
             padding: 0.25rem 0.6rem;
             background: #ffffff;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #d5ded8;
             border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 600;
@@ -408,13 +425,14 @@
             transition: all 0.15s ease;
         }
         .btn-page-nav:hover:not(:disabled) {
-            background: #f3f4f6;
-            border-color: #d1d5db;
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #15803d;
         }
         .btn-page-nav.active {
-            background: #23221e;
+            background: #15803d;
             color: #ffffff;
-            border-color: #23221e;
+            border-color: #15803d;
         }
         .btn-page-nav:disabled {
             opacity: 0.4;
@@ -596,17 +614,44 @@
 
                 <!-- User Profile Menu -->
                 <div class="user-profile-menu">
-                    <button id="userProfileBtn" class="user-avatar-btn" aria-label="User Profile" onclick="document.getElementById('userDropdown').classList.toggle('show')">
-                        <span th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
+                    <button id="userProfileBtn" class="user-avatar-btn" type="button" aria-label="User Profile" aria-haspopup="true" aria-expanded="false" onclick="toggleUserMenu(event, this)">
+                        <span class="user-avatar-circle-sm" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
+                        <span class="user-trigger-name" th:text="${currentUser != null ? currentUser.username : 'Admin'}">Admin</span>
+                        <svg class="user-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                     <div id="userDropdown" class="user-dropdown-menu">
                         <div class="user-dropdown-header">
-                            <strong th:text="${currentUser != null ? currentUser.fullName : 'System Administrator'}">Administrator</strong>
-                            <small th:text="${currentUser != null ? currentUser.email : 'admin@assetos.local'}">admin@assetos.local</small>
+                            <div class="user-dropdown-avatar" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</div>
+                            <div class="user-dropdown-meta">
+                                <div class="user-dropdown-name" th:text="${currentUser != null ? currentUser.fullName : 'System Administrator (Admin)'}">System Administrator</div>
+                                <div class="user-dropdown-role" th:text="${currentUser != null && currentUser.email != null ? currentUser.email : 'admin@assetos.local'}">admin@assetos.local</div>
+                                <span class="user-role-pill">
+                                    <span class="user-role-dot"></span>
+                                    <span th:text="${currentUser != null ? currentUser.role : 'Administrator'}">Administrator</span>
+                                </span>
+                            </div>
                         </div>
-                        <a href="/settings" class="dropdown-item">Settings</a>
-                        <div class="dropdown-divider"></div>
-                        <a href="/logout" class="dropdown-item logout">Sign Out</a>
+                        <div class="user-dropdown-body">
+                            <a href="/settings" class="user-dropdown-item">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                                </span>
+                                <span>System Settings</span>
+                            </a>
+                            <a href="/reports" class="user-dropdown-item">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                </span>
+                                <span>Reports &amp; Audit</span>
+                            </a>
+                            <div class="user-dropdown-divider"></div>
+                            <a href="/logout" class="user-dropdown-item logout">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                </span>
+                                <span>Sign Out</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -712,13 +757,13 @@
                 </div>
 
                 <!-- Footer matching Image 2 with Real-Time Pagination -->
-                <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.9rem 1.25rem; background:#ffffff; font-size:0.82rem; color:#6b7280; border-top:1px solid #f1efe2; flex-wrap:wrap; gap:0.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding: 0.9rem 1.25rem; background:#ffffff; font-size:0.82rem; color:#6b7280; border-top:1px solid #eef2ef; flex-wrap:wrap; gap:0.5rem;">
                     <div>Total: <strong id="totalCountDisplay" th:text="${returns.size()}">4</strong></div>
                     <div style="display:flex; align-items:center; gap:1.25rem;">
                         <span id="showingCountDisplay" th:text="'Showing 1-' + ${returns.size()} + ' of ' + ${returns.size()} + ' entries'">Showing 1-4 of 4 entries</span>
                         <div style="display:inline-flex; align-items:center; gap:0.4rem;">
                             <span>Rows per page:</span>
-                            <select id="returnPageSizeSelect" class="form-control" style="width: auto; padding: 0.2rem 0.5rem; font-size:0.8rem; background:#fbf9ea; border:1px solid #ebe7cf; border-radius:6px; cursor:pointer;" onchange="changeReturnPageSize(this.value)">
+                            <select id="returnPageSizeSelect" class="form-control" style="width: auto; padding: 0.25rem 0.55rem; font-size:0.8rem; background:#f8faf9; border:1px solid #d5e0d9; border-radius:6px; cursor:pointer;" onchange="changeReturnPageSize(this.value)">
                                 <option value="5">5</option>
                                 <option value="10" selected>10</option>
                                 <option value="25">25</option>

@@ -6,7 +6,11 @@
 // Immediate theme bootstrap to avoid unstyled theme flash
 (function() {
     try {
-        const saved = localStorage.getItem('assetos_accent_theme') || 'classic-charcoal';
+        if (!localStorage.getItem('assetos_ui_white_green_v1')) {
+            localStorage.setItem('assetos_accent_theme', 'forest-emerald');
+            localStorage.setItem('assetos_ui_white_green_v1', '1');
+        }
+        const saved = localStorage.getItem('assetos_accent_theme') || 'forest-emerald';
         document.documentElement.setAttribute('data-theme', saved);
         if (document.body) document.body.setAttribute('data-theme', saved);
     } catch(e) {}
@@ -234,12 +238,12 @@ window.openExcelImportModal = function(type) {
                     <button type="button" class="excel-modal-close" onclick="closeExcelImportModal()">&times;</button>
                 </div>
                 <div class="excel-modal-body">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding:0.75rem 1rem; background:#fbf9ea; border:1px solid #e7e0b5; border-radius:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding:0.75rem 1rem; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px;">
                         <div>
-                            <strong style="font-size:0.85rem; color:#854d0e;">Need the formatted spreadsheet template?</strong>
-                            <div style="font-size:0.75rem; color:#a16207;">Download pre-built template with headers and sample rows.</div>
+                            <strong style="font-size:0.85rem; color:#166534;">Need the formatted spreadsheet template?</strong>
+                            <div style="font-size:0.75rem; color:#15803d;">Download pre-built template with headers and sample rows.</div>
                         </div>
-                        <button type="button" id="btnDownloadTemplate" class="btn-export-pill" style="background:#fff; border-color:#d4ca8c;">
+                        <button type="button" id="btnDownloadTemplate" class="btn-export-pill" style="background:#fff; border-color:#86efac; color:#15803d;">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                             <span>Download Template (.xlsx)</span>
                         </button>
@@ -247,8 +251,8 @@ window.openExcelImportModal = function(type) {
 
                     <div class="excel-drop-zone" id="excelDropZone" onclick="document.getElementById('excelFileInput').click()">
                         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" style="margin-bottom:0.5rem;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="17"></line><line x1="16" y1="13" x2="8" y2="17"></line></svg>
-                        <strong style="color:#27272a; font-size:0.92rem;">Click to browse or drag & drop Excel file</strong>
-                        <span style="font-size:0.78rem; color:#71717a; margin-top:0.25rem;">Supports Microsoft Excel (.xlsx, .xls) and CSV (.csv)</span>
+                        <strong style="color:#111827; font-size:0.92rem;">Click to browse or drag & drop Excel file</strong>
+                        <span style="font-size:0.78rem; color:#6b7280; margin-top:0.25rem;">Supports Microsoft Excel (.xlsx, .xls) and CSV (.csv)</span>
                         <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelFileUpload(event)">
                     </div>
 
@@ -257,9 +261,9 @@ window.openExcelImportModal = function(type) {
                             <span id="previewCountBadge" style="font-size:0.82rem; font-weight:700; color:#15803d; background:#dcfce7; padding:0.2rem 0.6rem; border-radius:999px;">0 records parsed</span>
                             <span id="previewFileName" style="font-size:0.78rem; color:#6b7280;"></span>
                         </div>
-                        <div style="max-height:180px; overflow-y:auto; border:1px solid #e5e7eb; border-radius:6px;">
+                        <div style="max-height:180px; overflow-y:auto; border:1px solid #e2e8e4; border-radius:8px;">
                             <table id="excelPreviewTable" style="width:100%; font-size:0.75rem; border-collapse:collapse; text-align:left;">
-                                <thead style="background:#171614; color:#fff; position:sticky; top:0;"></thead>
+                                <thead style="background:#f1f6f3; color:#1f2937; position:sticky; top:0;"></thead>
                                 <tbody></tbody>
                             </table>
                         </div>
@@ -497,7 +501,7 @@ window.executeBulkImport = function() {
 
 document.addEventListener('DOMContentLoaded', () => {
     // Re-verify theme on DOM load
-    const currentTheme = localStorage.getItem('assetos_accent_theme') || 'classic-charcoal';
+    const currentTheme = localStorage.getItem('assetos_accent_theme') || 'forest-emerald';
     document.documentElement.setAttribute('data-theme', currentTheme);
     if (document.body) document.body.setAttribute('data-theme', currentTheme);
     // DOM Elements
@@ -681,5 +685,35 @@ document.addEventListener('DOMContentLoaded', () => {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+});
+
+// Universal User Profile Dropdown Manager (works across all pages)
+window.toggleUserMenu = function(event, btn) {
+    if (event) event.stopPropagation();
+    const dropdown = document.getElementById('userDropdown');
+    const trigger = btn || document.getElementById('userMenuBtn') || document.getElementById('userProfileBtn');
+    const notifDrop = document.getElementById('notifDropdown');
+    if (notifDrop) notifDrop.classList.remove('open');
+    if (dropdown) {
+        const isOpen = dropdown.classList.toggle('show');
+        dropdown.classList.remove('open');
+        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+};
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.user-profile-menu')) {
+        const dropdown = document.getElementById('userDropdown');
+        if (dropdown) dropdown.classList.remove('show', 'open');
+        document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const dropdown = document.getElementById('userDropdown');
+        if (dropdown) dropdown.classList.remove('show', 'open');
+        document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
 });

@@ -29,6 +29,10 @@ public class DashboardController {
         model.addAttribute("recentReturns", dataService.getRecentReturns(5));
         model.addAttribute("timelineActivities", dataService.getTimelineActivities());
         model.addAttribute("allAssets", dataService.getAllAssets());
+        model.addAttribute("allAssignments", dataService.getAllAssignments());
+        model.addAttribute("allReturns", dataService.getAllReturns());
+        model.addAttribute("allMaintenance", dataService.getAllMaintenanceRecords());
+        model.addAttribute("allDisposals", dataService.getAllDisposals());
         model.addAttribute("allEmployees", dataService.getAllEmployees());
         model.addAttribute("expenses", dataService.getAllExpenses());
         model.addAttribute("currentDate", dataService.getCurrentFormattedDate());
