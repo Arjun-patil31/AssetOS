@@ -76,7 +76,7 @@ Alternatively, build the project first:
 
 Once the application starts successfully, visit:
 
-http://localhost:8080
+http://localhost:8080 it's not working just visit https://assetos-yfim.onrender.com
 
 If a different port is configured, use the port shown in the application logs.
 
