@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asset Return — AssetOS Enterprise</title>
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
-    <link rel="stylesheet" th:href="@{/css/pages.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css(v=20261204c)}">
+    <link rel="stylesheet" th:href="@{/css/pages.css(v=20261204c)}">
     <style>
         /* Card Container & Styling (White & Green Theme) */
         .return-page-card {
@@ -574,7 +574,7 @@
                     <span>v1.0 &bull; 2026</span>
                 </div>
             </div>
-            <button type="button" class="dev-footer-trigger" onclick="toggleDevCredits(event, this)" aria-expanded="false" title="Tap to view developer details">
+            <button type="button" class="dev-footer-trigger" onclick="if(window.toggleDevCredits){toggleDevCredits(event,this);}else{event.stopPropagation();var p=document.getElementById('devCreditPopover');if(p){var o=!(p.classList.contains('show')||p.style.display==='flex');p.classList.toggle('show',o);p.style.display=o?'flex':'none';this.setAttribute('aria-expanded',o?'true':'false');}}" aria-expanded="false" title="Tap to view developer details">
                 <span class="dev-trigger-left">
                     <span class="dev-trigger-dot"></span>
                     <span>AssetOS v1.0 &bull; 2026</span>
@@ -627,7 +627,7 @@
 
                 <!-- User Profile Menu -->
                 <div class="user-profile-menu">
-                    <button id="userProfileBtn" class="user-avatar-btn" type="button" aria-label="User Profile" aria-haspopup="true" aria-expanded="false" onclick="toggleUserMenu(event, this)">
+                    <button id="userProfileBtn" class="user-avatar-btn" type="button" aria-label="User Profile" aria-haspopup="true" aria-expanded="false" onclick="if(window.toggleUserMenu){toggleUserMenu(event,this);}else{event.stopPropagation();var m=this.parentElement.querySelector('.user-dropdown-menu,#userDropdown');if(m){var o=!(m.classList.contains('show')||m.style.display==='flex');m.classList.toggle('show',o);m.classList.toggle('open',o);m.style.display=o?'flex':'none';this.setAttribute('aria-expanded',o?'true':'false');}}">
                         <span class="user-avatar-circle-sm" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
                         <span class="user-trigger-name" th:text="${currentUser != null ? currentUser.username : 'Admin'}">Admin</span>
                         <svg class="user-trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -640,7 +640,7 @@
                                 <div class="user-dropdown-role" th:text="${currentUser != null && currentUser.email != null ? currentUser.email : 'admin@assetos.local'}">admin@assetos.local</div>
                                 <span class="user-role-pill">
                                     <span class="user-role-dot"></span>
-                                    <span th:text="${currentUser != null ? currentUser.role : 'Administrator'}">Administrator</span>
+                                    <span th:text="${currentUser != null ? (currentUser.role == 'Administrator' ? 'Logged in: Admin' : 'Logged in: Employee (' + currentUser.role + ')') : 'Logged in: Admin'}">Logged in: Admin</span>
                                 </span>
                             </div>
                         </div>
@@ -935,7 +935,7 @@
     </div>
 
     <!-- Scripts -->
-    <script th:src="@{/js/dashboard.js}"></script>
+    <script th:src="@{/js/dashboard.js(v=20261204c)}"></script>
     <script>
         // -------------------------------------------------------------
         // Live Filtering & Real-Time Pagination on Return Records Table

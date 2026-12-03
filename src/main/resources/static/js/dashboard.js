@@ -721,19 +721,24 @@ window.toggleUserMenu = function(event, btn) {
         event.stopPropagation();
         event.__userMenuHandled = true;
     }
-    const dropdown = document.getElementById('userDropdown');
+    const container = (btn && btn.closest) ? btn.closest('.user-profile-menu') : null;
+    const dropdown = (container && container.querySelector('.user-dropdown-menu, #userDropdown')) || document.getElementById('userDropdown');
     const trigger = btn || document.getElementById('userMenuBtn') || document.getElementById('userProfileBtn') || document.querySelector('.user-avatar-btn');
     const notifDrop = document.getElementById('notifDropdown');
     if (notifDrop) notifDrop.classList.remove('open');
     const devPop = document.getElementById('devCreditPopover');
     if (devPop) {
         devPop.classList.remove('show');
+        devPop.style.display = 'none';
         document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
     if (dropdown) {
-        const isOpen = dropdown.classList.toggle('show');
-        dropdown.classList.remove('open');
-        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const currentlyOpen = dropdown.classList.contains('show') || dropdown.classList.contains('open') || dropdown.style.display === 'flex';
+        const nextOpen = !currentlyOpen;
+        dropdown.classList.toggle('show', nextOpen);
+        dropdown.classList.toggle('open', nextOpen);
+        dropdown.style.display = nextOpen ? 'flex' : 'none';
+        if (trigger) trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
     }
 };
 window.toggleUserDropdown = window.toggleUserMenu;
@@ -749,11 +754,15 @@ window.toggleDevCredits = function(event, btn) {
     const userDrop = document.getElementById('userDropdown');
     if (userDrop) {
         userDrop.classList.remove('show', 'open');
+        userDrop.style.display = 'none';
         document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
     if (popover) {
-        const isOpen = popover.classList.toggle('show');
-        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        const currentlyOpen = popover.classList.contains('show') || popover.style.display === 'flex';
+        const nextOpen = !currentlyOpen;
+        popover.classList.toggle('show', nextOpen);
+        popover.style.display = nextOpen ? 'flex' : 'none';
+        if (trigger) trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
     }
 };
 
@@ -765,12 +774,18 @@ document.addEventListener('click', (e) => {
     }
     if (!e.target.closest('.user-profile-menu')) {
         const dropdown = document.getElementById('userDropdown');
-        if (dropdown) dropdown.classList.remove('show', 'open');
+        if (dropdown) {
+            dropdown.classList.remove('show', 'open');
+            dropdown.style.display = 'none';
+        }
         document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
     if (!e.target.closest('.sidebar-footer')) {
         const devPop = document.getElementById('devCreditPopover');
-        if (devPop) devPop.classList.remove('show');
+        if (devPop) {
+            devPop.classList.remove('show');
+            devPop.style.display = 'none';
+        }
         document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
 });
@@ -778,10 +793,16 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         const dropdown = document.getElementById('userDropdown');
-        if (dropdown) dropdown.classList.remove('show', 'open');
+        if (dropdown) {
+            dropdown.classList.remove('show', 'open');
+            dropdown.style.display = 'none';
+        }
         document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
         const devPop = document.getElementById('devCreditPopover');
-        if (devPop) devPop.classList.remove('show');
+        if (devPop) {
+            devPop.classList.remove('show');
+            devPop.style.display = 'none';
+        }
         document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
 });
