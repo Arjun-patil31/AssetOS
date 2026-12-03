@@ -16,6 +16,7 @@ public class AuthInterceptor implements HandlerInterceptor {
 
         // Allow public static resources and auth endpoints
         if (path.startsWith("/login") || path.startsWith("/logout") ||
+            path.startsWith("/switch-account") ||
             path.startsWith("/css/") || path.startsWith("/js/") ||
             path.startsWith("/images/") || path.equals("/favicon.ico")) {
             return true;

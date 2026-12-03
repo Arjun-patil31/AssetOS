@@ -688,25 +688,90 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// Universal Sidebar Submenu & Dark Mode Fallback Helpers
+if (typeof window.toggleSubmenu !== 'function') {
+    window.toggleSubmenu = function(id, el) {
+        const sub = document.getElementById(id);
+        if (!sub) return;
+        const isOpen = sub.style.display === 'flex';
+        sub.style.display = isOpen ? 'none' : 'flex';
+        if (el) el.classList.toggle('expanded', !isOpen);
+    };
+}
+
+if (typeof window.toggleDarkMode !== 'function') {
+    window.toggleDarkMode = function() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('assetos_theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    };
+}
+
+// Apply persisted dark mode across pages
+(function applySavedDarkMode() {
+    try {
+        if (localStorage.getItem('assetos_theme') === 'dark' && document.body) {
+            document.body.classList.add('dark-mode');
+        }
+    } catch(e) {}
+})();
+
 // Universal User Profile Dropdown Manager (works across all pages)
 window.toggleUserMenu = function(event, btn) {
-    if (event) event.stopPropagation();
+    if (event) {
+        event.stopPropagation();
+        event.__userMenuHandled = true;
+    }
     const dropdown = document.getElementById('userDropdown');
-    const trigger = btn || document.getElementById('userMenuBtn') || document.getElementById('userProfileBtn');
+    const trigger = btn || document.getElementById('userMenuBtn') || document.getElementById('userProfileBtn') || document.querySelector('.user-avatar-btn');
     const notifDrop = document.getElementById('notifDropdown');
     if (notifDrop) notifDrop.classList.remove('open');
+    const devPop = document.getElementById('devCreditPopover');
+    if (devPop) {
+        devPop.classList.remove('show');
+        document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
     if (dropdown) {
         const isOpen = dropdown.classList.toggle('show');
         dropdown.classList.remove('open');
         if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
 };
+window.toggleUserDropdown = window.toggleUserMenu;
+
+// Hidden Sidebar Developer Credit Popover (shown only when tapped/clicked)
+window.toggleDevCredits = function(event, btn) {
+    if (event) {
+        event.stopPropagation();
+        event.__devCreditsHandled = true;
+    }
+    const popover = document.getElementById('devCreditPopover');
+    const trigger = btn || document.querySelector('.dev-footer-trigger');
+    const userDrop = document.getElementById('userDropdown');
+    if (userDrop) {
+        userDrop.classList.remove('show', 'open');
+        document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
+    if (popover) {
+        const isOpen = popover.classList.toggle('show');
+        if (trigger) trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+};
 
 document.addEventListener('click', (e) => {
+    const avatarBtn = e.target.closest('.user-avatar-btn');
+    if (avatarBtn && !e.__userMenuHandled) {
+        window.toggleUserMenu(e, avatarBtn);
+        return;
+    }
     if (!e.target.closest('.user-profile-menu')) {
         const dropdown = document.getElementById('userDropdown');
         if (dropdown) dropdown.classList.remove('show', 'open');
         document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
+    if (!e.target.closest('.sidebar-footer')) {
+        const devPop = document.getElementById('devCreditPopover');
+        if (devPop) devPop.classList.remove('show');
+        document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
 });
 
@@ -715,5 +780,8 @@ document.addEventListener('keydown', (e) => {
         const dropdown = document.getElementById('userDropdown');
         if (dropdown) dropdown.classList.remove('show', 'open');
         document.querySelectorAll('.user-avatar-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        const devPop = document.getElementById('devCreditPopover');
+        if (devPop) devPop.classList.remove('show');
+        document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
 });

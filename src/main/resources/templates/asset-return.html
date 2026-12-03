@@ -544,13 +544,16 @@
         </nav>
 
         <div class="sidebar-footer">
-            <div class="dev-credit-card">
-                <div class="dev-credit-header">
-                    <div class="dev-avatar">AP</div>
-                    <div class="dev-info">
-                        <span class="dev-name">Arjun Patil</span>
-                        <span class="dev-role">Software Engineer</span>
+            <div class="dev-credit-popover" id="devCreditPopover" role="dialog" aria-label="Developer Information">
+                <div class="dev-popover-top">
+                    <div class="dev-credit-header">
+                        <div class="dev-avatar">AP</div>
+                        <div class="dev-info">
+                            <span class="dev-name">Arjun Patil</span>
+                            <span class="dev-role">Software Engineer</span>
+                        </div>
                     </div>
+                    <button type="button" class="dev-popover-close" aria-label="Close developer info" onclick="toggleDevCredits(event)">&times;</button>
                 </div>
                 <div class="dev-links">
                     <a href="mailto:ap00v7@gmail.com" title="Email: ap00v7@gmail.com" class="dev-link" target="_blank">
@@ -567,10 +570,20 @@
                     </a>
                 </div>
                 <div class="dev-app-version">
-                    <span>AssetOS v1.0</span>
-                    <span>&bull; 2026</span>
+                    <span>Built for AssetOS</span>
+                    <span>v1.0 &bull; 2026</span>
                 </div>
             </div>
+            <button type="button" class="dev-footer-trigger" onclick="toggleDevCredits(event, this)" aria-expanded="false" title="Tap to view developer details">
+                <span class="dev-trigger-left">
+                    <span class="dev-trigger-dot"></span>
+                    <span>AssetOS v1.0 &bull; 2026</span>
+                </span>
+                <span class="dev-trigger-badge">
+                    <span>Credits</span>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </span>
+            </button>
         </div>
     </aside>
 
@@ -643,6 +656,12 @@
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                                 </span>
                                 <span>Reports &amp; Audit</span>
+                            </a>
+                            <a href="/switch-account" class="user-dropdown-item">
+                                <span class="user-item-icon">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                                </span>
+                                <span>Switch Account / Sign In</span>
                             </a>
                             <div class="user-dropdown-divider"></div>
                             <a href="/logout" class="user-dropdown-item logout">

@@ -63,4 +63,13 @@ public class AuthController {
         }
         return "redirect:/login?logout=true";
     }
+
+    @GetMapping("/switch-account")
+    public String switchAccount(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        return "redirect:/login";
+    }
 }
