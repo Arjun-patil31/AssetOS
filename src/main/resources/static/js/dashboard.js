@@ -788,6 +788,12 @@ document.addEventListener('click', (e) => {
         }
         document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
     }
+    if (!e.target.closest('#assetosAiDrawer') && !e.target.closest('#assetosAiFab') && !e.target.closest('.ask-ai-btn')) {
+        const aiDrawer = document.getElementById('assetosAiDrawer');
+        if (aiDrawer && aiDrawer.classList.contains('open') && window.toggleAiChat) {
+            window.toggleAiChat(null, false);
+        }
+    }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -804,5 +810,243 @@ document.addEventListener('keydown', (e) => {
             devPop.style.display = 'none';
         }
         document.querySelectorAll('.dev-footer-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        const aiDrawer = document.getElementById('assetosAiDrawer');
+        if (aiDrawer && aiDrawer.classList.contains('open')) {
+            window.toggleAiChat(null, false);
+        }
     }
 });
+
+// ============================================================================
+// AssetOS AI Chatbot Widget (Global across all app sections)
+// ============================================================================
+(function initAssetOsAiWidget() {
+    let chatHistory = [];
+    let isSending = false;
+    let initializedWelcome = false;
+
+    function formatAiText(raw) {
+        const div = document.createElement('div');
+        div.textContent = raw || '';
+        let safe = div.innerHTML;
+        safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        safe = safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+        safe = safe.replace(/\n/g, '<br>');
+        return safe;
+    }
+
+    function ensureDrawerMounted() {
+        if (document.getElementById('assetosAiDrawer') || document.body.classList.contains('login-page')) return;
+
+        const fab = document.createElement('button');
+        fab.type = 'button';
+        fab.id = 'assetosAiFab';
+        fab.className = 'ai-fab-btn';
+        fab.title = 'Open AssetOS AI Assistant';
+        fab.innerHTML = '<span class="ai-fab-dot"></span>'
+            + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path><path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"></path></svg>'
+            + '<span>Ask AI</span>';
+        fab.onclick = function(e) { window.toggleAiChat(e); };
+        document.body.appendChild(fab);
+
+        const drawer = document.createElement('section');
+        drawer.id = 'assetosAiDrawer';
+        drawer.className = 'ai-drawer';
+        drawer.setAttribute('aria-label', 'AssetOS AI Assistant');
+        drawer.innerHTML = `
+            <div class="ai-drawer-header">
+                <div class="ai-header-brand">
+                    <div class="ai-header-avatar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="ai-header-title">AssetOS AI Assistant</div>
+                        <div class="ai-header-mode" id="aiModeLabel">AssetOS Smart AI</div>
+                    </div>
+                </div>
+                <div class="ai-header-actions">
+                    <button type="button" class="ai-icon-btn" id="aiClearBtn" title="Reset conversation">&#x21bb;</button>
+                    <button type="button" class="ai-icon-btn" id="aiCloseBtn" title="Close chat">&times;</button>
+                </div>
+            </div>
+            <div class="ai-messages-body" id="aiMessagesBody"></div>
+            <div class="ai-suggestions-bar" id="aiSuggestionsBar">
+                <button type="button" class="ai-chip-btn" data-q="Asset summary">Asset summary</button>
+                <button type="button" class="ai-chip-btn" data-q="Available laptops">Available laptops</button>
+                <button type="button" class="ai-chip-btn" data-q="Open maintenance tickets">Open maintenance tickets</button>
+                <button type="button" class="ai-chip-btn" data-q="Expiring warranties">Expiring warranties</button>
+                <button type="button" class="ai-chip-btn" data-q="Recent expenses">Recent expenses</button>
+            </div>
+            <form class="ai-input-bar" id="aiChatForm">
+                <input type="text" class="ai-input-field" id="aiChatInput" placeholder="Ask about assets, staff, tickets, AST0009..." autocomplete="off">
+                <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Send message">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        `;
+        document.body.appendChild(drawer);
+
+        document.getElementById('aiCloseBtn').addEventListener('click', (e) => window.toggleAiChat(e, false));
+        document.getElementById('aiClearBtn').addEventListener('click', () => {
+            chatHistory = [];
+            initializedWelcome = false;
+            document.getElementById('aiMessagesBody').innerHTML = '';
+            loadAiWelcome();
+        });
+        document.getElementById('aiSuggestionsBar').addEventListener('click', (e) => {
+            const chip = e.target.closest('.ai-chip-btn');
+            if (chip) sendAiMessage(chip.getAttribute('data-q') || chip.textContent);
+        });
+        document.getElementById('aiChatForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('aiChatInput');
+            if (inp && inp.value.trim()) {
+                const msg = inp.value.trim();
+                inp.value = '';
+                sendAiMessage(msg);
+            }
+        });
+    }
+
+    function appendMessage(role, text, links) {
+        const body = document.getElementById('aiMessagesBody');
+        if (!body) return;
+        const row = document.createElement('div');
+        row.className = 'ai-msg-row ' + role;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg-bubble';
+        bubble.innerHTML = role === 'bot' ? formatAiText(text) : formatAiText(text);
+        row.appendChild(bubble);
+
+        if (role === 'bot' && Array.isArray(links) && links.length > 0) {
+            const linksWrap = document.createElement('div');
+            linksWrap.className = 'ai-msg-links';
+            links.forEach(l => {
+                if (l && l.href && l.label) {
+                    const a = document.createElement('a');
+                    a.className = 'ai-nav-link';
+                    a.href = l.href;
+                    a.textContent = l.label + ' \u2192';
+                    linksWrap.appendChild(a);
+                }
+            });
+            row.appendChild(linksWrap);
+        }
+
+        body.appendChild(row);
+        body.scrollTop = body.scrollHeight;
+    }
+
+    function updateSuggestions(suggestions) {
+        const bar = document.getElementById('aiSuggestionsBar');
+        if (!bar || !Array.isArray(suggestions) || suggestions.length === 0) return;
+        bar.innerHTML = '';
+        suggestions.forEach(s => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ai-chip-btn';
+            btn.setAttribute('data-q', s);
+            btn.textContent = s;
+            bar.appendChild(btn);
+        });
+    }
+
+    function showTyping() {
+        const body = document.getElementById('aiMessagesBody');
+        if (!body) return null;
+        const row = document.createElement('div');
+        row.className = 'ai-msg-row bot';
+        row.id = 'aiTypingIndicator';
+        row.innerHTML = '<div class="ai-msg-bubble"><div class="ai-typing-dots"><span></span><span></span><span></span></div></div>';
+        body.appendChild(row);
+        body.scrollTop = body.scrollHeight;
+        return row;
+    }
+
+    function loadAiWelcome() {
+        if (initializedWelcome) return;
+        initializedWelcome = true;
+        fetch('/api/ai/status')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (data && data.reply) {
+                    const modeEl = document.getElementById('aiModeLabel');
+                    if (modeEl && data.mode) modeEl.textContent = data.mode;
+                    appendMessage('bot', data.reply, data.links);
+                    updateSuggestions(data.suggestions);
+                } else {
+                    appendMessage('bot', 'Hi! Ask me about your **assets**, **employees**, **maintenance tickets**, **warranties**, or **expenses**.');
+                }
+            })
+            .catch(() => {
+                appendMessage('bot', 'Hi! Ask me about your **assets**, **employees**, **maintenance tickets**, **warranties**, or **expenses**.');
+            });
+    }
+
+    function sendAiMessage(text) {
+        if (isSending || !text) return;
+        isSending = true;
+        const sendBtn = document.getElementById('aiSendBtn');
+        if (sendBtn) sendBtn.disabled = true;
+
+        appendMessage('user', text);
+        const typingEl = showTyping();
+
+        fetch('/api/ai/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, history: chatHistory })
+        })
+            .then(r => {
+                if (r.status === 401) throw new Error('Session expired. Please sign in again.');
+                if (!r.ok) throw new Error('Unable to reach AssetOS AI.');
+                return r.json();
+            })
+            .then(data => {
+                if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+                const reply = (data && data.reply) ? data.reply : 'No response received.';
+                const modeEl = document.getElementById('aiModeLabel');
+                if (modeEl && data && data.mode) modeEl.textContent = data.mode;
+                appendMessage('bot', reply, data ? data.links : []);
+                if (data && data.suggestions) updateSuggestions(data.suggestions);
+                chatHistory.push({ role: 'user', text: text });
+                chatHistory.push({ role: 'assistant', text: reply });
+                if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+            })
+            .catch(err => {
+                if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+                appendMessage('bot', err.message || 'Sorry, something went wrong.');
+            })
+            .finally(() => {
+                isSending = false;
+                if (sendBtn) sendBtn.disabled = false;
+                const inp = document.getElementById('aiChatInput');
+                if (inp) inp.focus();
+            });
+    }
+
+    window.toggleAiChat = function(event, forceState) {
+        if (event) event.stopPropagation();
+        ensureDrawerMounted();
+        const drawer = document.getElementById('assetosAiDrawer');
+        if (!drawer) return;
+        const shouldOpen = (typeof forceState === 'boolean') ? forceState : !drawer.classList.contains('open');
+        drawer.classList.toggle('open', shouldOpen);
+        drawer.style.display = shouldOpen ? 'flex' : 'none';
+        if (shouldOpen) {
+            loadAiWelcome();
+            setTimeout(() => {
+                const inp = document.getElementById('aiChatInput');
+                if (inp) inp.focus();
+            }, 60);
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ensureDrawerMounted);
+    } else {
+        ensureDrawerMounted();
+    }
+})();

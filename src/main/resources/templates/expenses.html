@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense — AssetOS</title>
-    <link rel="stylesheet" th:href="@{/css/dashboard.css(v=20261204c)}">
-    <link rel="stylesheet" th:href="@{/css/pages.css(v=20261204c)}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css(v=20261204d)}">
+    <link rel="stylesheet" th:href="@{/css/pages.css(v=20261204d)}">
     <style>
         body { background: #f4f7f5 !important; }
         .main-wrapper { background: #f4f7f5 !important; }
@@ -253,6 +253,10 @@
                 <span>Firebase Connected</span>
             </div>
             <span class="current-date-display" th:text="${currentDate}">Today</span>
+            <button type="button" class="ask-ai-btn" onclick="if(window.toggleAiChat)toggleAiChat(event);" title="Ask AssetOS AI">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path><path d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z"></path></svg>
+                <span>Ask AI</span>
+            </button>
             <div class="user-profile-menu">
                 <button class="user-avatar-btn" id="userMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" onclick="if(window.toggleUserMenu){toggleUserMenu(event,this);}else{event.stopPropagation();var m=this.parentElement.querySelector('.user-dropdown-menu,#userDropdown');if(m){var o=!(m.classList.contains('show')||m.style.display==='flex');m.classList.toggle('show',o);m.classList.toggle('open',o);m.style.display=o?'flex':'none';this.setAttribute('aria-expanded',o?'true':'false');}}">
                     <span class="user-avatar-circle-sm" th:text="${currentUser != null ? currentUser.avatarInitials : 'AD'}">AD</span>
@@ -449,7 +453,7 @@
     </div>
 </div>
 
-<script th:src="@{/js/dashboard.js(v=20261204c)}"></script>
+<script th:src="@{/js/dashboard.js(v=20261204d)}"></script>
 <script>
 function filterTable(q, bodyId) {
     const body = document.getElementById(bodyId);
