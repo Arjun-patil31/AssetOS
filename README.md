@@ -1,44 +1,98 @@
-# AssetOS – IT Asset Management System
+# AssetOS – AI-Powered IT Asset Management System
 
-AssetOS is a web-based IT Asset Management System designed to simplify the management and tracking of IT assets within an organization. It provides a centralized platform for maintaining asset information and improving visibility into the asset lifecycle.
+AssetOS is a web-based IT Asset Management System designed to simplify the management, monitoring, and tracking of IT assets within an organization. It provides a centralized platform for managing asset information, employee records, asset allocation, and operational workflows.
 
-The project is built using Java and Spring Boot, with a focus on clean application structure, maintainability, and future enhancements.
+Built using Java and Spring Boot, AssetOS focuses on maintainability, scalability, responsive design, and intelligent automation. The application now includes an integrated AI-powered chatbot assistant with optional Google Gemini integration to improve user experience and provide interactive assistance.
 
 ## 🚀 Live Demo
 
 **Live Application:** https://assetos-yfim.onrender.com
 
-## ✨ Features
+Explore AssetOS directly through the live application without installing any additional software.
 
-- **Asset Management:** Maintain and organize IT asset information.
-- **Dashboard:** View asset-related information through a centralized interface.
+## ✨ Key Features
+
+- **Asset Management:** Maintain and organize IT asset information through a centralized platform.
+- **Interactive Dashboard:** View asset information and operational insights.
 - **Employee Management:** Support employee-related asset management workflows.
-- **Asset Tracking:** Help monitor asset allocation and status.
-- **Responsive Interface:** Designed to provide a usable experience across different screen sizes.
-- **Future Enhancements:** A foundation for additional asset lifecycle, reporting, and administration features.
+- **Asset Tracking:** Monitor asset allocation, availability, and status.
+- **Role-Based Access:** Login options for Admin, Manager, and IT Staff.
+- **AI Chatbot Assistant:** Access interactive assistance across application pages.
+- **Google Gemini Integration:** Optional generative AI responses through the Gemini API.
+- **Built-in AI Assistant:** Provides fallback assistance without requiring an external API key.
+- **Responsive Interface:** Modern and user-friendly interface designed for different screen sizes.
+- **Cloud Deployment:** Accessible online through Render.
 
-*Feature availability depends on the current implementation. Planned features may be added in future updates.*
+## 🤖 Ask AI – Intelligent Chatbot Assistant
+
+AssetOS introduces an integrated Ask AI chatbot designed to help users navigate the application and understand asset management operations.
+
+### AI Capabilities
+
+- Interactive question-and-answer assistance.
+- Guidance on AssetOS features and functionality.
+- Assistance with asset management workflows.
+- Chatbot accessibility across application pages.
+- Optional Google Gemini-powered responses.
+- Built-in fallback assistance when an API key is not configured.
+
+The chatbot is designed to make AssetOS more accessible, interactive, and user-friendly.
+
+### Google Gemini Configuration
+
+Google Gemini integration is optional. AssetOS can provide built-in chatbot assistance without an external API key.
+
+To enable Gemini-powered responses:
+
+1. Generate an API key from Google AI Studio: https://aistudio.google.com/apikey
+2. Open the Render Dashboard.
+3. Navigate to the AssetOS web service.
+4. Open the Environment section.
+5. Add the following environment variable:
+
+| Environment Variable | Value |
+|---|---|
+| GEMINI_API_KEY | Your Gemini API key |
+
+6. Save the configuration and redeploy the application.
+
+Never expose your API key in source code or public GitHub repositories.
 
 ## 🛠️ Technologies Used
 
-- **Java 21** – Core programming language
-- **Spring Boot** – Backend application framework
-- **Maven** – Dependency management and build automation
-- **Thymeleaf** – Server-side HTML templating, where used
-- **HTML, CSS and JavaScript** – Web interface
-- **Docker** – Containerization
-- **Git and GitHub** – Version control and collaboration
-- **Render** – Application deployment
+| Technology | Purpose |
+|---|---|
+| Java 21 | Core programming language |
+| Spring Boot | Backend application development |
+| Spring Data LDAP | Directory service support dependency |
+| Thymeleaf | Server-side HTML templating |
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Client-side interactivity |
+| Google Gemini API | Optional generative AI integration |
+| Maven | Dependency management and build automation |
+| Docker | Application containerization |
+| Git | Version control |
+| GitHub | Source code hosting and collaboration |
+| Render | Cloud deployment and hosting |
+| Google Antigravity | AI-assisted development environment |
+
+## 🏗️ System Architecture
+
+AssetOS follows a Java-based web application architecture consisting of:
+
+- **Presentation Layer:** HTML, CSS, JavaScript, and Thymeleaf.
+- **Application Layer:** Spring Boot and Java-based application logic.
+- **AI Integration Layer:** Built-in chatbot assistance and optional Google Gemini API integration.
+- **Deployment Layer:** Docker containers hosted on Render.
 
 ## 🌐 Deployment
 
-AssetOS is deployed on Render using Docker.
+AssetOS is deployed on Render using Docker and Java 21.
 
-Visit the live application:
+**Production URL:** https://assetos-yfim.onrender.com
 
-https://assetos-yfim.onrender.com
-
-The free hosting instance may take some time to respond after a period of inactivity.
+The application is hosted using Render's free instance. Initial loading may take longer after periods of inactivity.
 
 ## 💻 Run the Project Locally
 
@@ -46,7 +100,8 @@ The free hosting instance may take some time to respond after a period of inacti
 
 - Java Development Kit (JDK) 21
 - Git
-- An internet connection for the initial dependency download
+- Internet connection for dependency downloads
+- Gemini API key (optional)
 
 ### 1. Clone the repository
 
@@ -54,7 +109,7 @@ The free hosting instance may take some time to respond after a period of inacti
 git clone https://github.com/Arjun-patil31/AssetOS.git
 ```
 
-### 2. Open the project directory
+### 2. Navigate to the project directory
 
 ```bash
 cd AssetOS
@@ -66,78 +121,52 @@ cd AssetOS
 .\mvnw.cmd spring-boot:run
 ```
 
-Alternatively, build the project first:
+Alternatively, build the application:
 
 ```bash
 .\mvnw.cmd clean package
 ```
 
-### 4. Open the application
+### 4. Access the application
 
-Once the application starts successfully, visit:
+If the application starts successfully, open:
 
-http://localhost:8080 it's not working just visit https://assetos-yfim.onrender.com
+http://localhost:8080
 
-If a different port is configured, use the port shown in the application logs.
+If local execution is unavailable or unsuccessful, use the deployed application:
 
-## 🗺️ Future Improvements
+https://assetos-yfim.onrender.com
 
-AssetOS is an evolving project. Potential enhancements include:
+## 🔄 Project Updates and Maintenance
 
-- Advanced asset search, filtering, and sorting
-- Asset assignment, return, and transfer history
-- Maintenance scheduling and tracking
-- Detailed asset reports and dashboard analytics
-- Role-based access control and stronger authentication
-- Database integration for persistent data storage
-- Automated testing, validation, and error handling
-- Improved user experience and accessibility
+AssetOS is an actively evolving project focused on continuous improvement, intelligent automation, and enhanced asset management capabilities.
 
-These items represent potential improvements and are not necessarily implemented yet.
+Recent updates include:
 
-## 🤝 Contributions Are Welcome
+- Integrated Ask AI chatbot assistant.
+- Optional Google Gemini API support.
+- Built-in chatbot fallback functionality.
+- Chatbot accessibility across application pages.
 
-Contributions from developers, students, and IT professionals are welcome!
+Additional improvements will be introduced as the project evolves.
 
-If you have ideas to improve AssetOS, you are encouraged to participate. Suggestions, bug reports, feature requests, documentation improvements, code enhancements, and pull requests are all appreciated.
+## 🗺️ Future Roadmap
 
-### How to Contribute
+Planned and potential enhancements include:
 
-1. Fork this repository.
-2. Create a feature branch for your changes.
-3. Make your improvements and test them.
-4. Commit your changes with a clear and descriptive message.
-5. Push your branch to your fork.
-6. Open a pull request explaining your changes and why they would benefit the project.
+- Advanced AI-powered asset recommendations.
+- Intelligent asset lifecycle analysis.
+- Predictive maintenance assistance.
+- Persistent database integration using PostgreSQL or MySQL.
+- Advanced asset search, filtering, and sorting.
+- Asset assignment, return, and transfer history.
+- Automated maintenance scheduling.
+- Detailed reports and dashboard analytics.
+- Enhanced role-based access control.
+- Email notifications and automated alerts.
+- QR code and barcode-based asset tracking.
+- Improved application security.
+- Automated testing and performance optimization.
+- Enhanced mobile responsiveness and accessibility.
 
-Before proposing a major change, consider opening an issue to discuss the idea.
-
-Please keep contributions focused, readable, and consistent with the existing project structure.
-
-## 🐛 Bug Reports and Suggestions
-
-Found a bug or have an idea for an upgrade?
-
-Please open a GitHub Issue with a clear description of the problem or suggestion. Include reproduction steps or screenshots when useful.
-
-Constructive feedback and new ideas are always welcome.
-
-## 🔒 Security
-
-Please do not publish passwords, API keys, access tokens, or other confidential information in issues, pull requests, or source code. Report security concerns responsibly.
-
-## 📄 License
-
-No license has been specified yet. Until a license is added, permission to reuse, modify, or distribute this project's code is not automatically granted.
-
-## 👨‍💻 Author
-
-**Arjun Patil**
-
-GitHub: https://github.com/Arjun-patil31
-
----
-
-If you find AssetOS useful, consider starring the repository ⭐.
-
-**Thank you for your interest in AssetOS!** Contributions, suggestions, upgrades, and feedback are always welcome.
+These enhancements represent future development opportunities and may not be available in the current release
