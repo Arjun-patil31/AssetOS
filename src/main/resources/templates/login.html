@@ -4,183 +4,271 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — AssetOS Enterprise</title>
-    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css(v=20261219)}">
     <style>
         body.login-page {
             margin: 0;
-            padding: 0;
+            padding: 1.5rem 1rem;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: #171614;
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 40%);
+            background-color: #f4f7f5;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(22, 163, 74, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(21, 128, 61, 0.08) 0%, transparent 44%);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #e5e5e5;
+            color: #1f2937;
+            box-sizing: border-box;
         }
 
         .login-card {
             width: 100%;
-            max-width: 440px;
-            background: #211f1c;
-            border: 1px solid #36322d;
+            max-width: 446px;
+            background: #ffffff;
+            border: 1px solid #d9e5de;
+            border-top: 4px solid #15803d;
             border-radius: 18px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
-            padding: 2.5rem 2.25rem;
+            box-shadow: 0 20px 45px -12px rgba(16, 24, 40, 0.12), 0 4px 14px rgba(21, 128, 61, 0.06);
+            padding: 2.25rem 2.15rem 1.75rem;
             box-sizing: border-box;
+            position: relative;
         }
 
         .login-brand {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.85rem;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .login-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
         }
 
         .login-logo {
             width: 44px;
             height: 44px;
-            background: #36322d;
-            color: #f59e0b;
-            border: 1px solid #4a443c;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+            flex-shrink: 0;
         }
 
         .login-brand-text h1 {
             margin: 0;
             font-size: 1.35rem;
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 800;
+            color: #111827;
             letter-spacing: -0.02em;
+            line-height: 1.15;
         }
 
         .login-brand-text p {
-            margin: 2px 0 0 0;
-            font-size: 0.78rem;
-            color: #a8a29e;
+            margin: 3px 0 0 0;
+            font-size: 0.72rem;
+            color: #15803d;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+        }
+
+        .login-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.65rem;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #15803d;
+            white-space: nowrap;
+        }
+
+        .login-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
         }
 
         .login-intro {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.35rem;
         }
 
         .login-intro h2 {
             font-size: 1.15rem;
-            font-weight: 600;
-            color: #f3f4f6;
-            margin: 0 0 0.35rem 0;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 0.3rem 0;
         }
 
         .login-intro p {
-            font-size: 0.85rem;
-            color: #9ca3af;
+            font-size: 0.84rem;
+            color: #6b7280;
             margin: 0;
         }
 
         .alert-box {
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            margin-bottom: 1.25rem;
+            padding: 0.72rem 0.95rem;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            font-weight: 500;
+            margin-bottom: 1.15rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
         .alert-error {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #fca5a5;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
         }
 
         .alert-success {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: #6ee7b7;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #15803d;
         }
 
         .form-group {
-            margin-bottom: 1.15rem;
+            margin-bottom: 1.05rem;
         }
 
         .form-label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             font-weight: 600;
-            color: #d1d5db;
-            margin-bottom: 0.4rem;
+            color: #374151;
+            margin-bottom: 0.38rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
         }
 
         .form-control {
             width: 100%;
-            padding: 0.75rem 0.95rem;
-            background: #171614;
-            border: 1px solid #3a3630;
-            border-radius: 8px;
-            color: #ffffff;
-            font-size: 0.92rem;
+            padding: 0.72rem 0.95rem;
+            background: #f8fbf9;
+            border: 1px solid #d5e0d9;
+            border-radius: 10px;
+            color: #111827;
+            font-size: 0.9rem;
             outline: none;
             box-sizing: border-box;
-            transition: all 0.2s ease;
+            transition: all 0.16s ease;
+        }
+
+        .form-control.has-toggle {
+            padding-right: 2.65rem;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
         }
 
         .form-control:focus {
-            border-color: #f59e0b;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
-            background: #1c1a17;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+            background: #ffffff;
+        }
+
+        .pwd-toggle-btn {
+            position: absolute;
+            right: 0.65rem;
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: color 0.15s ease, background 0.15s ease;
+        }
+
+        .pwd-toggle-btn:hover {
+            color: #15803d;
+            background: #ecfdf5;
         }
 
         .form-checkbox-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 1.5rem;
-            font-size: 0.82rem;
-            color: #9ca3af;
+            margin-bottom: 1.35rem;
+            font-size: 0.81rem;
+            color: #4b5563;
+        }
+
+        .form-checkbox-row input[type="checkbox"] {
+            accent-color: #15803d;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #15803d;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+            color: #166534;
         }
 
         .btn-submit {
             width: 100%;
-            padding: 0.8rem;
-            background: #f59e0b;
-            color: #171614;
+            padding: 0.82rem 1rem;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
             border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
+            border-radius: 10px;
+            font-size: 0.94rem;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+            transition: all 0.18s ease;
+            box-shadow: 0 6px 16px rgba(21, 128, 61, 0.24);
         }
 
         .btn-submit:hover {
-            background: #fbbf24;
+            background: linear-gradient(135deg, #15803d, #166534);
             transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+            box-shadow: 0 8px 20px rgba(21, 128, 61, 0.32);
         }
 
         .demo-credentials-box {
-            margin-top: 1.75rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid #36322d;
+            margin-top: 1.55rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid #e6eee9;
         }
 
         .demo-title {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #9ca3af;
-            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: #6b7280;
+            font-weight: 700;
             margin-bottom: 0.65rem;
         }
 
@@ -191,30 +279,200 @@
         }
 
         .demo-pill {
-            background: #2b2824;
-            border: 1px solid #443f38;
-            color: #d1d5db;
-            padding: 0.35rem 0.75rem;
-            border-radius: 6px;
-            font-size: 0.78rem;
+            background: #f4f9f6;
+            border: 1px solid #d5e6dc;
+            color: #1f2937;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.77rem;
+            font-weight: 500;
             cursor: pointer;
             transition: all 0.15s ease;
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.38rem;
+        }
+
+        .demo-pill strong {
+            color: #15803d;
+            font-weight: 700;
         }
 
         .demo-pill:hover {
-            background: #38332c;
-            border-color: #f59e0b;
-            color: #ffffff;
+            background: #e8f5ee;
+            border-color: #22c55e;
+            color: #14532d;
+            transform: translateY(-1px);
         }
 
         .login-footer {
-            margin-top: 1.75rem;
-            text-align: center;
+            margin-top: 1.4rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e6eee9;
+            position: relative;
+        }
+
+        .login-footer-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.52rem 0.75rem;
+            background: #f4f9f6;
+            border: 1px solid #d5e6dc;
+            border-radius: 10px;
+            color: #4b5563;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.16s ease;
+        }
+
+        .login-footer-trigger:hover {
+            background: #ecf6f0;
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .login-footer-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+        }
+
+        .login-footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.24rem;
+            padding: 0.16rem 0.52rem;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 1px solid #d5e6dc;
+            color: #15803d;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .login-footer-badge svg {
+            transition: transform 0.18s ease;
+        }
+
+        .login-footer-trigger[aria-expanded="true"] .login-footer-badge svg {
+            transform: rotate(180deg);
+        }
+
+        .login-dev-popover {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            gap: 0.55rem;
+            background: #ffffff;
+            border: 1px solid #cfe2d6;
+            border-radius: 12px;
+            padding: 0.85rem 0.95rem;
+            box-shadow: 0 16px 34px -8px rgba(16, 24, 40, 0.16), 0 4px 10px rgba(21, 128, 61, 0.08);
+            text-align: left;
+            animation: modalScaleUp 0.15s ease-out;
+        }
+
+        .login-dev-popover.show {
+            display: flex;
+        }
+
+        .login-dev-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .login-dev-identity {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .login-dev-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
             font-size: 0.75rem;
-            color: #6b7280;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .login-dev-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        .login-dev-role {
+            font-size: 0.69rem;
+            color: #4b5563;
+        }
+
+        .login-dev-close {
+            background: #f3f6f4;
+            border: 1px solid #dce5df;
+            color: #4b5563;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-dev-close:hover {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .login-dev-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            padding-top: 0.45rem;
+            border-top: 1px dashed rgba(21, 128, 61, 0.2);
+        }
+
+        .login-dev-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+            color: #374151;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.28rem 0.56rem;
+            border-radius: 7px;
+            background: #f8fbf9;
+            border: 1px solid #d5e6dc;
+            transition: all 0.15s ease;
+        }
+
+        .login-dev-link:hover {
+            color: #ffffff;
+            border-color: #15803d;
+            background: #15803d;
         }
     </style>
 </head>
@@ -223,11 +481,17 @@
     <div class="login-card">
         <!-- Brand Header -->
         <div class="login-brand">
-            <div class="login-logo">A</div>
-            <div class="login-brand-text">
-                <h1>AssetOS</h1>
-                <p>Enterprise Asset Suite</p>
+            <div class="login-brand-left">
+                <div class="login-logo">A</div>
+                <div class="login-brand-text">
+                    <h1>AssetOS</h1>
+                    <p>Enterprise Asset Suite</p>
+                </div>
             </div>
+            <span class="login-status-pill">
+                <span class="login-status-dot"></span>
+                <span>Secure Console</span>
+            </span>
         </div>
 
         <div class="login-intro">
@@ -249,23 +513,27 @@
         <form method="post" action="/login">
             <div class="form-group">
                 <label for="usernameInput" class="form-label">Username</label>
-                <input type="text" id="usernameInput" name="username" class="form-control" 
+                <input type="text" id="usernameInput" name="username" class="form-control"
                        placeholder="e.g. admin" required autofocus th:value="${username}">
             </div>
 
             <div class="form-group">
                 <label for="passwordInput" class="form-label">Password</label>
-                <input type="password" id="passwordInput" name="password" class="form-control" 
-                       placeholder="••••••••" required>
+                <div class="input-wrapper">
+                    <input type="password" id="passwordInput" name="password" class="form-control has-toggle"
+                           placeholder="Enter your password" required>
+                    <button type="button" class="pwd-toggle-btn" id="pwdToggleBtn" aria-label="Show password" onclick="togglePasswordVisibility()">
+                        <svg id="pwdEyeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                </div>
             </div>
 
             <div class="form-checkbox-row">
-                <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                <label style="display: flex; align-items: center; gap: 0.42rem; cursor: pointer;">
                     <input type="checkbox" name="remember" checked>
                     <span>Keep me logged in</span>
                 </label>
-                <a href="javascript:void(0)" onclick="quickFillDemo('admin', 'admin123')" 
-                   style="color: #f59e0b; text-decoration: none;">Forgot password?</a>
+                <a href="javascript:void(0)" onclick="fillCredentials('admin', 'admin123')" class="forgot-link">Forgot password?</a>
             </div>
 
             <button type="submit" class="btn-submit">Sign In to Dashboard &rarr;</button>
@@ -290,35 +558,43 @@
             </div>
         </div>
 
-        <div class="login-footer">
-            <div class="login-dev-card">
-                <div class="login-dev-badge">
-                    <span class="login-dev-dot"></span>
-                    <span>Designed &amp; Developed by</span>
-                    <strong style="color:#f59e0b;">Arjun Patil</strong>
-                    <span style="color:#78716c;">&bull;</span>
-                    <span style="color:#a8a29e;">Software Engineer</span>
+        <div class="login-footer" id="loginFooter">
+            <div class="login-dev-popover" id="loginDevPopover" role="dialog" aria-label="Developer Information">
+                <div class="login-dev-top">
+                    <div class="login-dev-identity">
+                        <div class="login-dev-avatar">AP</div>
+                        <div>
+                            <div class="login-dev-name">Arjun Patil</div>
+                            <div class="login-dev-role">Software Engineer &bull; Built for AssetOS</div>
+                        </div>
+                    </div>
+                    <button type="button" class="login-dev-close" aria-label="Close developer info" onclick="toggleLoginCredits(event)">&times;</button>
                 </div>
                 <div class="login-dev-links">
                     <a href="mailto:ap00v7@gmail.com" class="login-dev-link" title="Email Arjun Patil">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span>ap00v7@gmail.com</span>
+                        <span>Email</span>
                     </a>
-                    <span class="login-dev-sep">&bull;</span>
                     <a href="https://github.com/Arjun-patil31" target="_blank" rel="noopener noreferrer" class="login-dev-link" title="GitHub Profile">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                         <span>GitHub</span>
                     </a>
-                    <span class="login-dev-sep">&bull;</span>
                     <a href="https://www.linkedin.com/in/arjun-patil31" target="_blank" rel="noopener noreferrer" class="login-dev-link" title="LinkedIn Profile">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                         <span>LinkedIn</span>
                     </a>
                 </div>
-                <div style="font-size:0.68rem; color:#78716c; margin-top:0.35rem;">
-                    AssetOS Enterprise v1.0 &bull; Secure Session Authentication
-                </div>
             </div>
+            <button type="button" class="login-footer-trigger" id="loginCreditsBtn" onclick="toggleLoginCredits(event, this)" aria-expanded="false">
+                <span class="login-footer-left">
+                    <span class="login-status-dot"></span>
+                    <span>AssetOS Enterprise v1.0 &bull; 2026</span>
+                </span>
+                <span class="login-footer-badge">
+                    <span>Credits</span>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </span>
+            </button>
         </div>
     </div>
 
@@ -327,6 +603,49 @@
             document.getElementById('usernameInput').value = u;
             document.getElementById('passwordInput').value = p;
         }
+        function quickFillDemo(u, p) {
+            fillCredentials(u, p);
+        }
+        function togglePasswordVisibility() {
+            const inp = document.getElementById('passwordInput');
+            const btn = document.getElementById('pwdToggleBtn');
+            if (!inp) return;
+            const isHidden = inp.type === 'password';
+            inp.type = isHidden ? 'text' : 'password';
+            if (btn) btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        }
+        function toggleLoginCredits(event, btn) {
+            if (event) event.stopPropagation();
+            const pop = document.getElementById('loginDevPopover');
+            const trigger = btn || document.getElementById('loginCreditsBtn');
+            if (!pop) return;
+            const nextOpen = !(pop.classList.contains('show') || pop.style.display === 'flex');
+            pop.classList.toggle('show', nextOpen);
+            pop.style.display = nextOpen ? 'flex' : 'none';
+            if (trigger) trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        }
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#loginFooter')) {
+                const pop = document.getElementById('loginDevPopover');
+                const trigger = document.getElementById('loginCreditsBtn');
+                if (pop) {
+                    pop.classList.remove('show');
+                    pop.style.display = 'none';
+                }
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const pop = document.getElementById('loginDevPopover');
+                const trigger = document.getElementById('loginCreditsBtn');
+                if (pop) {
+                    pop.classList.remove('show');
+                    pop.style.display = 'none';
+                }
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
     </script>
 </body>
 </html>
